@@ -238,9 +238,9 @@
     }
     .sq-cell img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
     .sq-num {
-      position: absolute; top: 2px; left: 4px; font-size: 9.5px; font-weight: 800;
-      color: var(--muted); line-height: 1.2; z-index: 1; letter-spacing: -0.02em;
-      text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+      position: absolute; top: 3px; left: 3px; z-index: 1; font-size: 9px; font-weight: 800;
+      color: var(--muted); line-height: 1; letter-spacing: -0.02em; text-align: center;
+      min-width: 13px; padding: 2px 3px; border-radius: 5px; background: rgba(255, 255, 255, 0.82);
     }
     .sq-cell.miss img { opacity: 0.4; }
     .sq-cell.future { background: #FCF8F2; box-shadow: inset 0 0 0 1px #F1E8DB; }
@@ -983,8 +983,6 @@
       if (meta) {
         clear(meta);
         meta.appendChild(el("b", null, "🔥 연속 " + squatStreak() + "일"));
-        meta.appendChild(el("i", null, "·"));
-        meta.appendChild(el("span", null, "이번 달 " + monthCount + "일"));
         meta.appendChild(el("i", null, "·"));
         meta.appendChild(el("span", null, "총 " + squatCountTotal() + "일"));
       }
