@@ -762,11 +762,13 @@
       var body = el("div", "diary-body" + (state.open ? " open" : ""));
       renderBody(body, rec.body);
       bodyWrap.appendChild(body);
-      bodyWrap.appendChild(el("div", "fade"));
       wrap.appendChild(bodyWrap);
+      area.appendChild(wrap);
 
+      /* 문서에 붙인 뒤에 높이를 재야 실제 내용 높이가 나온다 */
       var needMore = body.scrollHeight > 340;
       if (needMore) {
+        bodyWrap.appendChild(el("div", "fade"));
         var more = el("button", "more-btn", state.open ? "접기" : "전체 보기");
         more.type = "button";
         more.addEventListener("click", function () {
@@ -777,7 +779,7 @@
         });
         wrap.appendChild(more);
       }
-      area.appendChild(wrap);
+      return;
     }
 
     /* ── 초기화 ─────────────────────────────── */
