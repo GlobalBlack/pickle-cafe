@@ -229,6 +229,8 @@
     .sq-head { margin-bottom: 10px; }
     .sq-head .cal-title { min-width: 92px; }
     .sq-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .sq-week { gap: 5px; }
+    .sq-week span { font-size: 10.5px; padding: 2px 0 4px; }
     .sq-cell {
       position: relative; aspect-ratio: 1 / 1; padding: 0; border: 0; cursor: pointer;
       background: #fff; border-radius: 12px; font-family: inherit; overflow: hidden;
@@ -319,7 +321,7 @@
         </div>
         <button class="cal-today-btn" id="sq-this-month" type="button">이번 달</button>
       </div>
-      <div class="cal-week" id="sq-week"></div>
+      <div class="cal-week sq-week" id="sq-week"></div>
       <div class="sq-grid" id="sq-grid"></div>
       <div class="legend sq-legend">
         <span>불끈 피클 = 완료</span><span>흐린 피클 = 아직</span><span>빈칸 = 앞으로</span>
