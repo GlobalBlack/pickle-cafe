@@ -206,6 +206,55 @@
       font-family: inherit;
     }
     .load-note { text-align: center; font-size: 12.5px; color: var(--muted); padding: 16px 0; }
+
+    /* ── 스쿼트 100회 스티커판 ───────────────── */
+    .squat-toggle {
+      width: 100%; border: 0; border-radius: 16px; padding: 15px 12px; cursor: pointer;
+      font-family: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+      color: #fff; background: linear-gradient(180deg, #EF5350 0%, #E53935 100%);
+      box-shadow: 0 8px 18px rgba(229, 57, 53, 0.24);
+      transition: transform 0.08s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .squat-toggle:active { transform: scale(0.985); }
+    .squat-toggle.done {
+      color: var(--sage-tx); background: var(--sage-bg); box-shadow: none;
+      border: 1px solid #DCE9D9; font-size: 14px;
+    }
+    .squat-meta {
+      display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap;
+      margin: 10px 0 16px; font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .squat-meta b { color: var(--red); font-weight: 800; }
+    .squat-meta i { font-style: normal; color: #D9CEBF; }
+    .sq-head { margin-bottom: 10px; }
+    .sq-head .cal-title { min-width: 92px; }
+    .sq-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .sq-cell {
+      position: relative; aspect-ratio: 1 / 1; padding: 0; border: 0; cursor: pointer;
+      background: #fff; border-radius: 12px; font-family: inherit; overflow: hidden;
+      box-shadow: inset 0 0 0 1px #F4ECE1;
+      display: flex; align-items: center; justify-content: center;
+      transition: box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .sq-cell img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .sq-num {
+      position: absolute; top: 2px; left: 4px; font-size: 9.5px; font-weight: 800;
+      color: var(--muted); line-height: 1.2; z-index: 1; letter-spacing: -0.02em;
+      text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff;
+    }
+    .sq-cell.miss img { opacity: 0.4; }
+    .sq-cell.future { background: #FCF8F2; box-shadow: inset 0 0 0 1px #F1E8DB; }
+    .sq-cell.future .sq-num { color: #C9BEAE; text-shadow: none; }
+    .sq-cell.future::after { content: ""; width: 5px; height: 5px; border-radius: 999px; background: #EBE0D0; }
+    .sq-cell.today { box-shadow: inset 0 0 0 2px rgba(229, 57, 53, 0.85); }
+    .sq-cell.just img { animation: sqPop 0.34s ease-out; }
+    .sq-blank { display: block; aspect-ratio: 1 / 1; }
+    @keyframes sqPop {
+      0% { transform: scale(0.55); opacity: 0.2; }
+      65% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .sq-legend { margin-top: 12px; font-size: 10.5px; }
   </style>
 </head>
 <body>
@@ -232,6 +281,7 @@
     <div class="tabs" id="tabs">
       <button class="tab active" data-filter="all">전체 보기</button>
       <button class="tab" data-filter="routine">루틴·브리핑</button>
+      <button class="tab" data-filter="squat">💪 스쿼트</button>
       <button class="tab" data-filter="todo">진행·할 일</button>
       <button class="tab" data-filter="blog">블로그</button>
       <button class="tab" data-filter="event">이벤트·일정</button>
@@ -247,6 +297,33 @@
         <span class="badge" id="cal-badge" style="background:var(--rose-bg);color:var(--rose-tx);">기록</span>
       </div>
       <div id="cal-area"><div class="load-note">불러오는 중…</div></div>
+    </section>
+
+    <section class="card" data-cat="squat">
+      <div class="card-head">
+        <div class="card-title-wrap">
+          <div class="pill-icon" style="background:var(--rose-bg);color:var(--rose-tx);">💪</div>
+          <div class="card-title">스쿼트 100회 챌린지</div>
+        </div>
+        <span class="badge" id="squat-badge" style="background:var(--rose-bg);color:var(--rose-tx);">이번 달 0일</span>
+      </div>
+
+      <button class="squat-toggle" id="squat-toggle" type="button">오늘 스쿼트 100회 완료! 💪</button>
+      <div class="squat-meta" id="squat-meta"></div>
+
+      <div class="cal-head sq-head">
+        <div class="cal-nav">
+          <button class="cal-btn" id="sq-prev" type="button" aria-label="이전 달">‹</button>
+          <div class="cal-title" id="sq-title"></div>
+          <button class="cal-btn" id="sq-next" type="button" aria-label="다음 달">›</button>
+        </div>
+        <button class="cal-today-btn" id="sq-this-month" type="button">이번 달</button>
+      </div>
+      <div class="cal-week" id="sq-week"></div>
+      <div class="sq-grid" id="sq-grid"></div>
+      <div class="legend sq-legend">
+        <span>불끈 피클 = 완료</span><span>흐린 피클 = 아직</span><span>빈칸 = 앞으로</span>
+      </div>
     </section>
 
     <section class="card" data-cat="routine">
@@ -802,6 +879,163 @@
       return;
     }
 
+    /* ── 스쿼트 100회 스티커판 ───────────────── */
+    var SQUAT_KEY = "pickleCafeSquatDays";
+    var squat = { days: {}, view: { y: 0, m: 0 }, just: null };
+
+    function squatPut(map, v) {
+      if (v === null || v === undefined) return;
+      if (typeof v === "string") {
+        var s = v.trim().slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) map[s] = true;
+        return;
+      }
+      if (typeof v === "object") {
+        var s2 = String(v.date || v.day || v.iso || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s2)) return;
+        if (v.done === false || v.done === 0) return;
+        map[s2] = true;
+      }
+    }
+
+    function loadSquats() {
+      var map = {};
+      var raw = null;
+      try { raw = JSON.parse(localStorage.getItem(SQUAT_KEY) || "[]"); } catch (e) { raw = []; }
+      if (Object.prototype.toString.call(raw) === "[object Array]") {
+        raw.forEach(function (v) { squatPut(map, v); });
+      } else if (raw && typeof raw === "object") {
+        Object.keys(raw).forEach(function (k) { if (raw[k]) squatPut(map, k); });
+      }
+      /* data.json에 squats 배열이 있으면 초기값으로 합칩니다. */
+      var seed = state.data && state.data.squats;
+      if (Object.prototype.toString.call(seed) === "[object Array]") {
+        seed.forEach(function (v) { squatPut(map, v); });
+      }
+      return map;
+    }
+
+    function saveSquats() {
+      var arr = Object.keys(squat.days).filter(function (k) { return squat.days[k]; }).sort();
+      try { localStorage.setItem(SQUAT_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function squatOn(iso) { return !!squat.days[iso]; }
+
+    function squatCountMonth(y, m) {
+      var n = 0;
+      Object.keys(squat.days).forEach(function (iso) {
+        if (!squat.days[iso]) return;
+        var d = parseISO(iso);
+        if (d.getFullYear() === y && d.getMonth() === m) n++;
+      });
+      return n;
+    }
+
+    function squatCountTotal() {
+      return Object.keys(squat.days).filter(function (k) { return squat.days[k]; }).length;
+    }
+
+    /* 오늘(아직이면 어제)부터 거슬러 올라간 연속 일수 */
+    function squatStreak() {
+      var d = todayDate();
+      if (!squatOn(isoOf(d))) d.setDate(d.getDate() - 1);
+      var n = 0;
+      while (squatOn(isoOf(d))) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+
+    function toggleSquat(iso) {
+      if (!iso) return;
+      if (squat.days[iso]) delete squat.days[iso];
+      else squat.days[iso] = true;
+      squat.just = iso;
+      saveSquats();
+      renderSquat();
+    }
+
+    function shiftSquatMonth(delta) {
+      var m = squat.view.m + delta;
+      var y = squat.view.y;
+      if (m < 0) { m = 11; y -= 1; }
+      if (m > 11) { m = 0; y += 1; }
+      squat.view = { y: y, m: m };
+      renderSquat();
+    }
+
+    function renderSquat() {
+      if (!state.data) return;
+      var t = todayDate();
+      var today = isoOf(t);
+      var on = squatOn(today);
+      var monthCount = squatCountMonth(t.getFullYear(), t.getMonth());
+
+      var badgeEl = document.getElementById("squat-badge");
+      if (badgeEl) badgeEl.textContent = "이번 달 " + monthCount + "일";
+
+      var btn = document.getElementById("squat-toggle");
+      if (btn) {
+        btn.textContent = on ? "오늘 완료됨 (눌러서 취소)" : "오늘 스쿼트 100회 완료! 💪";
+        btn.classList.toggle("done", on);
+      }
+
+      var meta = document.getElementById("squat-meta");
+      if (meta) {
+        clear(meta);
+        meta.appendChild(el("b", null, "🔥 연속 " + squatStreak() + "일"));
+        meta.appendChild(el("i", null, "·"));
+        meta.appendChild(el("span", null, "이번 달 " + monthCount + "일"));
+        meta.appendChild(el("i", null, "·"));
+        meta.appendChild(el("span", null, "총 " + squatCountTotal() + "일"));
+      }
+
+      document.getElementById("sq-title").textContent =
+        squat.view.y + "년 " + (squat.view.m + 1) + "월";
+
+      var week = document.getElementById("sq-week");
+      if (!week.firstChild) {
+        WEEK.forEach(function (w, i) {
+          week.appendChild(el("span", i === 0 ? "sun" : i === 6 ? "sat" : "", w));
+        });
+      }
+
+      var grid = document.getElementById("sq-grid");
+      clear(grid);
+      var y = squat.view.y, m = squat.view.m;
+      var firstDow = new Date(y, m, 1).getDay();
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      for (var i = 0; i < firstDow; i++) grid.appendChild(el("span", "sq-blank"));
+
+      for (var day = 1; day <= daysInMonth; day++) {
+        var iso = y + "-" + pad(m + 1) + "-" + pad(day);
+        var done = squatOn(iso);
+        var future = iso > today;
+        var cell = el("button", "sq-cell" + (done ? " done" : future ? " future" : " miss"));
+        cell.type = "button";
+        cell.dataset.date = iso;
+        if (iso === today) cell.classList.add("today");
+        if (squat.just === iso && done) cell.classList.add("just");
+        cell.appendChild(el("span", "sq-num", String(day)));
+        if (done) {
+          var img = document.createElement("img");
+          img.src = "sticker-done.png";
+          img.alt = (m + 1) + "월 " + day + "일 완료 스티커";
+          cell.appendChild(img);
+        } else if (!future) {
+          var img2 = document.createElement("img");
+          img2.src = "sticker-miss.png";
+          img2.alt = "";
+          cell.appendChild(img2);
+        }
+        if (done) cell.setAttribute("aria-pressed", "true");
+        cell.setAttribute("aria-label", (m + 1) + "월 " + day + "일 " +
+          (done ? "완료" : future ? "예정" : "미완료") + " · 누르면 " + (done ? "취소" : "완료"));
+        cell.addEventListener("click", function () { toggleSquat(this.dataset.date); });
+        grid.appendChild(cell);
+      }
+      squat.just = null;
+    }
+
     /* ── 초기화 ─────────────────────────────── */
     function boot() {
       var d = state.data;
@@ -817,6 +1051,11 @@
       renderBlog();
       renderEvents();
       renderNotes();
+
+      squat.days = loadSquats();
+      var sqToday = todayDate();
+      squat.view = { y: sqToday.getFullYear(), m: sqToday.getMonth() };
+      renderSquat();
 
       var t = todayDate();
       var start = state.latest ? parseISO(state.latest.date) : t;
@@ -863,6 +1102,19 @@
           c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f);
         });
       });
+    });
+
+    /* 스쿼트 스티커판 조작 */
+    document.getElementById("squat-toggle").addEventListener("click", function () {
+      if (!state.data) return;
+      toggleSquat(todayISO());
+    });
+    document.getElementById("sq-prev").addEventListener("click", function () { shiftSquatMonth(-1); });
+    document.getElementById("sq-next").addEventListener("click", function () { shiftSquatMonth(1); });
+    document.getElementById("sq-this-month").addEventListener("click", function () {
+      var t = todayDate();
+      squat.view = { y: t.getFullYear(), m: t.getMonth() };
+      renderSquat();
     });
   })();
   </script>
