@@ -704,8 +704,12 @@
         wrap.appendChild(head0);
         var empty = el("div", "empty-diary");
         var isFuture = d && isoOf(d) > todayISO();
+        var isToday = isoOf(d) === todayISO();
         var firstRec = state.data.diary[0];
-        if (isFuture) {
+        if (isToday) {
+          empty.appendChild(el("strong", null, "오늘 기록은 아직 없어요"));
+          empty.appendChild(document.createTextNode("저녁 8시에 일기가 작성되면 여기에서 바로 볼 수 있어요."));
+        } else if (isFuture) {
           empty.appendChild(el("strong", null, "아직 오지 않은 날이에요"));
           empty.appendChild(document.createTextNode("그날 저녁 8시에 일기가 기록되면 여기에서 볼 수 있어요."));
         } else if (firstRec && iso < firstRec.date) {
