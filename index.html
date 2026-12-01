@@ -653,7 +653,23 @@
       if (m < 0) { m = 11; y -= 1; }
       if (m > 11) { m = 0; y += 1; }
       state.view = { y: y, m: m };
+      state.open = false;
+
+      /* 새 달에서 보여 줄 날짜: 오늘이 있는 달이면 오늘, 아니면 그 달의 마지막 기록, 없으면 1일 */
+      var t = todayDate();
+      if (y === t.getFullYear() && m === t.getMonth()) {
+        state.sel = todayISO();
+      } else {
+        var inMonth = state.data.diary.filter(function (r) {
+          var d = parseISO(r.date);
+          return d.getFullYear() === y && d.getMonth() === m;
+        });
+        var written = inMonth.filter(function (r) { return !/미작성/.test(r.status); });
+        var pool = written.length ? written : inMonth;
+        state.sel = pool.length ? pool[pool.length - 1].date : y + "-" + pad(m + 1) + "-01";
+      }
       renderCalendar();
+      renderDiary();
     }
 
     /* ── 날짜별 기록 ─────────────────────────── */
