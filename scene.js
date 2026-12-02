@@ -10,7 +10,7 @@
   var charEl = $("scChar"), shadowEl = $("scShadow"),
       eyesOpen = $("scEyesOpen"), eyesHappy = $("scEyesHappy"), eyesSleep = $("scEyesSleep"),
       mouthEl = $("scMouth"), mouthSleepEl = $("scMouthSleep"), armsUpEl = $("scArmsUp"), feetEl = $("scFeet"),
-      armEl = $("scArm"), mugEl = $("scMug"), mugShadowEl = $("scMugShadow"), steamEl = $("scSteam"),
+      armEl = $("scArm"), handEl = $("scHand"), mugEl = $("scMug"), mugShadowEl = $("scMugShadow"), steamEl = $("scSteam"),
       zzzEl = $("scZzz"), bangEl = $("scBang"),
       lampEl = $("scLampGlow"), screenEl = $("scScreenGlow"),
       capEl = $("sceneCap"), sceneEl = $("scene");
@@ -68,14 +68,20 @@
 
     if (P.arm > 0.02) {
       var sx = P.x + 30 * P.sx, sy = P.y + 48 * P.sy;
-      var hx = P.mugX - 30, hy = P.mugY - 62;
+      var hx = P.mugX - 44, hy = P.mugY - 50;
       var ex = sx + (hx - sx) * P.arm, ey = sy + (hy - sy) * P.arm;
       var cx = (sx + ex) / 2 - 12, cy = (sy + ey) / 2 + 8;
       armEl.setAttribute("d", "M" + sx.toFixed(1) + " " + sy.toFixed(1) +
         "Q" + cx.toFixed(1) + " " + cy.toFixed(1) + " " + ex.toFixed(1) + " " + ey.toFixed(1));
       armEl.setAttribute("opacity", Math.min(1, P.arm * 1.8).toFixed(2));
+      if (handEl) {
+        handEl.setAttribute("cx", ex.toFixed(1));
+        handEl.setAttribute("cy", ey.toFixed(1));
+        handEl.setAttribute("opacity", Math.min(1, P.arm * 1.8).toFixed(2));
+      }
     } else {
       armEl.setAttribute("opacity", 0);
+      if (handEl) handEl.setAttribute("opacity", 0);
     }
   }
 
