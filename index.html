@@ -360,7 +360,10 @@
     .sns-line.tistory { stroke: #7A5AA8; }
     .sns-dot { stroke: #fff; stroke-width: 1.5; opacity: 0; transition: opacity 0.45s ease; }
     .sns-dot.show { opacity: 1; }
-    .sns-marker { cursor: pointer; }
+    .sns-marker { cursor: pointer; outline: none; }
+    .sns-marker:focus-visible .core { r: 6; stroke-width: 2.2; }
+    .sns-trend-facts { display: flex; flex-wrap: wrap; gap: 3px 10px; justify-content: center; margin: 5px 4px 2px; font-size: 10px; color: var(--muted); }
+    .sns-trend-facts span { white-space: nowrap; }
     .sns-marker .hit { fill: transparent; }
     .sns-marker .core { stroke: #fff; stroke-width: 1.6; opacity: 0; transition: opacity 0.35s ease; }
     .sns-marker.show .core { opacity: 1; }
@@ -687,6 +690,7 @@
               <span><i style="background:#E0524F"></i>스레드 30일 조회</span>
               <span><i style="background:#7A5AA8"></i>티스토리 하루 조회</span>
             </div>
+            <div class="sns-trend-facts" id="sns-facts"></div>
           </div>
           <div class="sns-detail" id="sns-detail">점을 누르면 그날 올린 글이 보여요.</div>
           <div class="sns-sec" id="sns-days"></div>
@@ -1580,6 +1584,13 @@
       });
 
       drawSnsChart(sns.trend);
+      var facts = document.getElementById("sns-facts");
+      if (facts) {
+        clear(facts);
+        ((sns.trend && sns.trend.facts) || []).forEach(function (t) {
+          facts.appendChild(el("span", null, t));
+        });
+      }
       var dbox = document.getElementById("sns-detail");
       if (dbox) {
         clear(dbox);
