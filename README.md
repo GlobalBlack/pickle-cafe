@@ -65,7 +65,10 @@ https://globalblack.github.io/pickle-cafe/
   "tomorrow": { "label": "내일", "date": "12/07", "weekday": "월", "badge": "", "items": [] },
   "later":    [{ "date": "12/08 (화)", "time": "21:00", "text": "..." }],
   "picks":    [{ "icon": "✍️", "bg": "var(--lav-bg)", "fg": "var(--lav-tx)",
-                 "title": "...", "sub": "인기글 2위 · 누적 조회 11,275", "url": "https://..." }]
+                 "title": "...", "sub": "인기글 2위 · 누적 조회 11,275", "url": "https://..." }],
+  "tiers":    [{ "tier": "S", "label": "대박 반응", "theme": "s",
+                 "items": [{ "platform": "티스토리", "icon": "✍️", "bg": "var(--lav-bg)", "fg": "var(--lav-tx)",
+                             "date": "12/04", "title": "대만 여행기 2편", "sub": "인기글 2위 · 일 최고 조회 1,371", "url": "https://..." }] }]
 }
 ```
 
@@ -73,5 +76,6 @@ https://globalblack.github.io/pickle-cafe/
 - 효과음: 펼칠 때 Web Audio로 '띠링~'을 만듭니다(외부 mp3 없음). 패널 상단 `🔊/🔇` 버튼 상태는 `localStorage`의 `pickleCafeSnsMute`에 저장됩니다.
 - `markers[].label`은 `trend.labels`의 값과 같아야 점이 찍힙니다. `series`는 `threads` 또는 `tistory`.
 - `today.date`가 그날 날짜와 다르면 패널 아래에 "다시 정리가 필요해요" 안내가 자동으로 붙습니다.
-- `sns_board`는 시트에 없는 손관리 영역이라 매일 아침 동기화(`sync_data.py`)에서 지우지 않고 그대로 넘깁니다. 오늘·내일 일정과 지표는 스레드·티스토리 점검 때(매일 14:30 무렵)와 페이스북 저녁 루틴에서 갱신합니다.
+- **랭킹 티어표(`tiers`)**: 패널 맨 아래 '🏆 반응 좋은 글 · 랭킹 티어표'는 왼쪽에 색 배지(`S` 빨강·골드 / `A` 주황·앰버 / `B` 하늘·라벤더)와 티어 이름(`label`), 오른쪽에 그 티어의 글 카드가 놓이는 클래식 티어표입니다. 카드를 누르면 원문이 새 탭으로 열리고, 짧은 '톡' 소리와 눌림 애니메이션이 붙습니다(무음 버튼을 따릅니다). `theme`은 `s`/`a`/`b` 중 하나이고, `items[]`는 `picks`와 같은 모양에 `platform`·`date`가 더해집니다. `tiers`가 없으면 예전 `picks` 목록으로 대신 그립니다.
+- `sns_board`는 시트에 없는 손관리 영역이라 매일 아침 동기화(`sync_data.py`)에서 지우지 않고 그대로 넘깁니다(`tiers` 포함). 오늘·내일 일정과 지표는 스레드·티스토리 점검 때(매일 14:30 무렵)와 페이스북 저녁 루틴에서 갱신합니다.
 

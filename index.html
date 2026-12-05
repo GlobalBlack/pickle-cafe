@@ -403,19 +403,48 @@
       flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--lav-tx); background: var(--lav-bg);
       padding: 2px 7px; border-radius: 7px; white-space: nowrap;
     }
-    .sns-picks { list-style: none; margin: 0; padding: 0; }
-    .sns-picks li { border-bottom: 1px dashed #EFE7DC; }
-    .sns-picks li:last-child { border-bottom: none; }
-    .sns-pick { display: flex; align-items: center; gap: 9px; padding: 8px 0; text-decoration: none; color: inherit; }
-    .sns-pick:active { opacity: 0.7; }
-    .sns-pick-ico {
-      width: 26px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-      font-size: 13px; flex: 0 0 auto;
+    .sns-foot    /* 🏆 반응 랭킹 티어표 */
+    .tier-list { display: flex; flex-direction: column; gap: 7px; }
+    .tier-row {
+      display: flex; align-items: stretch; border-radius: 14px; overflow: hidden;
+      background: #FFFDFA; border: 1px solid #F0E7DA; box-shadow: 0 1px 2px rgba(120, 90, 50, 0.05);
     }
-    .sns-pick-main { flex: 1; min-width: 0; }
-    .sns-pick-title { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
-    .sns-pick-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-    .sns-pick-go { flex: 0 0 auto; font-size: 14px; color: #C9BEAE; }
+    .tier-badge {
+      flex: 0 0 58px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1px; padding: 8px 3px; color: #fff; text-align: center; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    .tier-badge b { font-size: 24px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .tier-badge span { font-size: 8.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+    .tier-badge.s { background: linear-gradient(150deg, #FFD75E 0%, #F0A81C 42%, #D63B2C 100%); }
+    .tier-badge.a { background: linear-gradient(150deg, #FFBE73 0%, #F2941F 55%, #D8700F 100%); }
+    .tier-badge.b { background: linear-gradient(150deg, #A8CBEF 0%, #93A9E6 50%, #9B7FD4 100%); }
+    .tier-cards { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: 1fr; gap: 6px; padding: 7px; }
+    .tier-card {
+      display: flex; align-items: center; gap: 7px; min-width: 0;
+      background: #fff; border: 1px solid #F2E9DC; border-radius: 11px; padding: 7px 8px;
+      text-decoration: none; color: inherit;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .tier-card:hover { border-color: #E4D6C2; box-shadow: 0 2px 6px rgba(120, 90, 50, 0.09); }
+    .tier-card:active { transform: scale(0.97); }
+    .tier-card.tap { transform: scale(0.965); border-color: #F0C774; box-shadow: 0 0 0 2px #FBE7BC; }
+    .tier-ico {
+      width: 24px; height: 24px; flex: 0 0 auto; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 12px;
+    }
+    .tier-body { flex: 1; min-width: 0; }
+    .tier-title { font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+    .tier-sub { display: block; font-size: 10px; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+    .tier-foot { display: flex; align-items: center; gap: 4px; margin-top: 3px; flex-wrap: wrap; }
+    .tier-pf { font-size: 8.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px; }
+    .tier-pf.tis { background: var(--lav-bg); color: var(--lav-tx); }
+    .tier-pf.thr { background: var(--rose-bg); color: var(--rose-tx); }
+    .tier-date { font-size: 8.5px; font-weight: 800; color: #B3A899; font-feature-settings: "tnum"; }
+    .tier-go { flex: 0 0 auto; font-size: 13px; color: #C9BEAE; }
+    .tier-note { margin-top: 6px; font-size: 9.5px; color: #B3A899; line-height: 1.5; text-align: right; }
+    @media (min-width: 430px) {
+      .tier-cards { grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+    }
     .sns-foot { margin-top: 10px; text-align: center; font-size: 10px; color: #B3A899; line-height: 1.6; }
   </style>
 </head>
@@ -700,8 +729,9 @@
             <ul class="sns-later" id="sns-later"></ul>
           </div>
           <div class="sns-sec">
-            <div class="sns-sec-title">반응 좋은 글 <span class="hint">눌러서 바로 보기</span></div>
-            <ul class="sns-picks" id="sns-picks"></ul>
+            <div class="sns-sec-title">🏆 반응 좋은 글 · 랭킹 티어표 <span class="hint">카드를 누르면 원문으로</span></div>
+            <div class="tier-list" id="sns-tiers"></div>
+            <div class="tier-note">S 대박 반응 · A 꾸준한 유입 · B 신규 · 성장 중</div>
           </div>
           <div class="sns-foot" id="sns-foot"></div>
         </div>
@@ -1427,6 +1457,73 @@
       } catch (e) { /* 소리가 막혀도 화면은 그대로 */ }
     }
 
+    /* 카드를 눌렀을 때의 짧은 '톡' — 띠링과 같이 외부 음원 없이 만든다. */
+    function snsTick() {
+      if (snsMuted()) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        if (!snsAudio.ctx) snsAudio.ctx = new AC();
+        var ctx = snsAudio.ctx;
+        if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+        var t0 = ctx.currentTime + 0.005;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1046.5, t0);
+        osc.frequency.exponentialRampToValueAtTime(1568.0, t0 + 0.06);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.07, t0 + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.13);
+      } catch (e) { /* 소리가 막혀도 이동은 그대로 */ }
+    }
+
+    /* 🏆 랭킹 티어표 한 행: 왼쪽 색 배지 + 오른쪽 카드들 */
+    function tierRow(t) {
+      var row = el("div", "tier-row");
+      var theme = String(t.theme || t.tier || "").toLowerCase();
+      var badge = el("div", "tier-badge" + (theme ? " " + theme : ""));
+      badge.appendChild(el("b", null, t.tier || ""));
+      if (t.label) badge.appendChild(el("span", null, t.label));
+      row.appendChild(badge);
+      var cards = el("div", "tier-cards");
+      (t.items || []).forEach(function (p) { cards.appendChild(tierCard(p)); });
+      row.appendChild(cards);
+      return row;
+    }
+
+    function tierCard(p) {
+      var a = el("a", "tier-card");
+      a.href = p.url || "#";
+      if (p.url) { a.target = "_blank"; a.rel = "noopener"; }
+      var ico = el("span", "tier-ico", p.icon || "📄");
+      ico.style.background = p.bg || "var(--lav-bg)";
+      ico.style.color = p.fg || "var(--lav-tx)";
+      a.appendChild(ico);
+      var body = el("div", "tier-body");
+      body.appendChild(el("div", "tier-title", p.title || ""));
+      if (p.sub) body.appendChild(el("span", "tier-sub", p.sub));
+      var pfCls = p.platform === "티스토리" ? "tis" : (p.platform === "스레드" ? "thr" : "");
+      if (p.platform || p.date) {
+        var foot = el("div", "tier-foot");
+        if (p.platform) foot.appendChild(el("span", "tier-pf" + (pfCls ? " " + pfCls : ""), p.platform));
+        if (p.date) foot.appendChild(el("span", "tier-date", p.date));
+        body.appendChild(foot);
+      }
+      a.appendChild(body);
+      a.appendChild(el("span", "tier-go", "›"));
+      a.addEventListener("click", function () {
+        a.classList.add("tap");
+        setTimeout(function () { a.classList.remove("tap"); }, 170);
+        snsTick();
+      });
+      return a;
+    }
+
     function snsSvg(tag, attrs, parent) {
       var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
       Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
@@ -1630,27 +1727,17 @@
         later.appendChild(li);
       });
 
-      /* 반응 좋은 글 */
-      var picks = document.getElementById("sns-picks");
-      clear(picks);
-      (sns.picks || []).forEach(function (p) {
-        var li = el("li");
-        var a = el("a", "sns-pick");
-        a.href = p.url || "#";
-        a.target = "_blank";
-        a.rel = "noopener";
-        var ico = el("span", "sns-pick-ico", p.icon || "📄");
-        ico.style.background = p.bg || "var(--lav-bg)";
-        ico.style.color = p.fg || "var(--lav-tx)";
-        var main = el("div", "sns-pick-main");
-        main.appendChild(el("div", "sns-pick-title", p.title || ""));
-        if (p.sub) main.appendChild(el("span", "sns-pick-sub", p.sub));
-        a.appendChild(ico);
-        a.appendChild(main);
-        a.appendChild(el("span", "sns-pick-go", "›"));
-        li.appendChild(a);
-        picks.appendChild(li);
-      });
+      /* 반응 좋은 글 · 랭킹 티어표 */
+      var tierBox = document.getElementById("sns-tiers");
+      if (tierBox) {
+        clear(tierBox);
+        if (sns.tiers && sns.tiers.length) {
+          sns.tiers.forEach(function (t) { tierBox.appendChild(tierRow(t)); });
+        } else {
+          /* tiers 데이터가 없는 예전 data.json이면 목록으로라도 보여 준다. */
+          (sns.picks || []).forEach(function (p) { tierBox.appendChild(tierCard(p)); });
+        }
+      }
 
       var foot = document.getElementById("sns-foot");
       if (foot) {
