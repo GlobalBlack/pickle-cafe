@@ -42,3 +42,36 @@ https://globalblack.github.io/pickle-cafe/
 - `diary[].body`는 빈 줄로 문단을 나누고, `1. 제목` 줄은 소제목, `- ` 줄은 목록으로 보여 줍니다.
 - `status`는 `게시 완료` / `전달 완료` / `미작성` 계열로 색이 정해집니다.
 - `written: false`이거나 `status`가 `미작성`이면 그날은 "기록 없음"으로 표시됩니다.
+
+## SNS 일정·성과 현황판 (`sns_board`)
+
+'블로그 · SNS' 카드 안의 **`[📊 SNS 일정 · 성과 펼치기]`** 토글을 누르면 열리는 패널입니다(기본은 접힘). 모든 내용은 `data.json`의 `sns_board`에서 오고, `index.html`에 문구를 직접 넣지 않습니다.
+
+```json
+"sns_board": {
+  "updated": "2026-12-06 08:40",
+  "roles":  [{ "icon": "📸", "name": "인스타", "tag": "공통 팀장", "desc": "주 1~2회 · 대표작은 3사 동시" }],
+  "trend":  {
+    "labels": ["12/02", "12/03", "12/04", "12/05"],
+    "threads": [1362, 1518, 2155, 2373],
+    "tistory": [115, 23, 1371, 411],
+    "facts":  ["스레드 반응(30일) 28 → 29 → 40 → 47"],
+    "note":   "12-05 티스토리는 14:17 집계값이에요.",
+    "markers": [{ "label": "12/03", "series": "threads|tistory", "platform": "스레드",
+                  "title": "글 제목", "meta": "조회 512 · 방문 17", "url": "https://..." }]
+  },
+  "today":    { "label": "오늘", "date": "12/06", "weekday": "일", "badge": "",
+                "items": [{ "time": "07:37", "state": "done|plan", "text": "..." }] },
+  "tomorrow": { "label": "내일", "date": "12/07", "weekday": "월", "badge": "", "items": [] },
+  "later":    [{ "date": "12/08 (화)", "time": "21:00", "text": "..." }],
+  "picks":    [{ "icon": "✍️", "bg": "var(--lav-bg)", "fg": "var(--lav-tx)",
+                 "title": "...", "sub": "인기글 2위 · 누적 조회 11,275", "url": "https://..." }]
+}
+```
+
+- 그래프: 펼칠 때 SVG `stroke-dashoffset`으로 선이 그려지고, 게시일 마커는 누르거나 hover하면 그날 글 제목·지표·링크가 패널의 상세 칸에 보입니다.
+- 효과음: 펼칠 때 Web Audio로 '띠링~'을 만듭니다(외부 mp3 없음). 패널 상단 `🔊/🔇` 버튼 상태는 `localStorage`의 `pickleCafeSnsMute`에 저장됩니다.
+- `markers[].label`은 `trend.labels`의 값과 같아야 점이 찍힙니다. `series`는 `threads` 또는 `tistory`.
+- `today.date`가 그날 날짜와 다르면 패널 아래에 "다시 정리가 필요해요" 안내가 자동으로 붙습니다.
+- `sns_board`는 시트에 없는 손관리 영역이라 매일 아침 동기화(`sync_data.py`)에서 지우지 않고 그대로 넘깁니다. 오늘·내일 일정과 지표는 스레드·티스토리 점검 때(매일 14:30 무렵)와 페이스북 저녁 루틴에서 갱신합니다.
+
