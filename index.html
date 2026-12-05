@@ -1653,7 +1653,15 @@
       });
 
       var foot = document.getElementById("sns-foot");
-      if (foot) foot.textContent = "3사 지표 기준 " + (sns.updated || "-") + " · 스레드 30일 조회는 프로필 통계, 티스토리는 그날 조회수예요.";
+      if (foot) {
+        var footText = "3사 지표 기준 " + (sns.updated || "-") + " · 스레드 30일 조회는 프로필 통계, 티스토리는 그날 조회수예요.";
+        /* 하루가 지나 '오늘' 칸이 지난 날짜가 되면 그대로 오늘로 읽히지 않게 알린다. */
+        var td = todayDate();
+        var stamp = sns.today && sns.today.date ? sns.today.date : "";
+        var nowStamp = (td.getMonth() + 1) + "/" + pad(td.getDate());
+        if (stamp && stamp !== nowStamp) footText += " · '오늘' 칸은 " + stamp + " 기준이라 다시 정리가 필요해요.";
+        foot.textContent = footText;
+      }
 
       snsPaintMute();
       if (!snsState.built) {
