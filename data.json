@@ -492,5 +492,182 @@
    "sub": "11/30 기사 방문으로 모두 정상 복구 완료",
    "tag": "완료"
   }
- ]
+ ],
+ "sns_board": {
+  "updated": "2026-12-06 08:40",
+  "roles": [
+   {
+    "icon": "📸",
+    "name": "인스타",
+    "tag": "공통 팀장",
+    "desc": "주 1~2회 · 대표작은 3사 동시"
+   },
+   {
+    "icon": "📘",
+    "name": "페북",
+    "tag": "매일",
+    "desc": "'오늘 한 일' + 1대1 성북AI 소통"
+   },
+   {
+    "icon": "🧵",
+    "name": "스레드",
+    "tag": "주 2~3회",
+    "desc": "짧은 단상 + 댓글 소통"
+   }
+  ],
+  "trend": {
+   "labels": [
+    "12/02",
+    "12/03",
+    "12/04",
+    "12/05"
+   ],
+   "threads": [
+    1362,
+    1518,
+    2155,
+    2373
+   ],
+   "tistory": [
+    115,
+    23,
+    1371,
+    411
+   ],
+   "note": "12-05 티스토리는 14:17 집계값이에요. 점을 누르면 그날 올린 글이 보여요.",
+   "markers": [
+    {
+     "label": "12/02",
+     "series": "threads",
+     "platform": "스레드",
+     "title": "동네 AI 모임 연말 책 만들기",
+     "meta": "14:51 첫 단상 · 좋아요 1 · 답글 0",
+     "url": "https://www.threads.com/@wrongblacktv/post/Dgb2JNHIwSX"
+    },
+    {
+     "label": "12/03",
+     "series": "threads",
+     "platform": "스레드",
+     "title": "피클 카페 대시보드 (3연작 1편)",
+     "meta": "21:07 게시 · 조회 512 · 프로필 방문 17 · 좋아요 5 · 답글 2",
+     "url": "https://www.threads.com/@wrongblacktv/post/DgfFchtkrxr"
+    },
+    {
+     "label": "12/04",
+     "series": "tistory",
+     "platform": "티스토리",
+     "title": "대만 4박5일 은퇴부부 여행기 2편",
+     "meta": "발행 당일 조회 1,371 · 인기글 2위",
+     "url": "https://ajourneytowell-dying.tistory.com/entry/%EC%9D%B4%ED%8B%80-%EB%8F%99%EC%95%88-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%B4%EA%B8%B4-%EB%91%90-%EA%B0%80%EC%A7%80-%E2%80%94-%EC%95%84%EC%B9%A8%EC%A1%B0%EC%8B%9D%EA%B3%BC-%EC%A7%80%ED%95%98%EC%9D%98-%EC%B6%9C%EA%B5%AC-%EB%B2%88%ED%98%B8"
+    },
+    {
+     "label": "12/05",
+     "series": "threads",
+     "platform": "스레드",
+     "title": "연말 모임 · 친구 집 하룻밤 단상",
+     "meta": "14:44 게시 · 좋아요 0에서 출발 · 댓글 4건 소통",
+     "url": "https://www.threads.com/@wrongblacktv/post/DgjjrpOo1o1"
+    }
+   ]
+  },
+  "today": {
+   "label": "오늘",
+   "date": "12/06",
+   "weekday": "일",
+   "badge": "결혼식 날",
+   "items": [
+    {
+     "time": "07:37",
+     "state": "done",
+     "text": "페북 성북AI 5인 1회차 소통 — 1대1 원칙으로 새 글에 댓글"
+    },
+    {
+     "time": "07:53",
+     "state": "done",
+     "text": "늦게 몰아 단 답글 4건 정리 — 옛 글 답글은 달지 않기로"
+    },
+    {
+     "time": "19:00",
+     "state": "plan",
+     "text": "페북 1대1 소통 — 내 글 답글 + 성북AI 5인"
+    },
+    {
+     "time": "20:00",
+     "state": "plan",
+     "text": "페북 '오늘 한 일' 일기"
+    },
+    {
+     "time": "21:00",
+     "state": "plan",
+     "text": "스레드 3연작 2편 — 주머니 속 AI 닥터"
+    }
+   ]
+  },
+  "tomorrow": {
+   "label": "내일",
+   "date": "12/07",
+   "weekday": "월",
+   "badge": "3연작 마지막",
+   "items": [
+    {
+     "time": "08:00",
+     "state": "plan",
+     "text": "스레드 3연작 3편 — 피클 × 링링 협업 실험실"
+    },
+    {
+     "time": "19:00",
+     "state": "plan",
+     "text": "페북 1대1 소통"
+    },
+    {
+     "time": "20:00",
+     "state": "plan",
+     "text": "페북 '오늘 한 일' 일기"
+    }
+   ]
+  },
+  "later": [
+   {
+    "date": "12/08 (화)",
+    "time": "21:00",
+    "text": "스레드 옷장 시안 1편 — 내 옷장(손그림 도면)"
+   },
+   {
+    "date": "12/09 (수)",
+    "time": "21:00",
+    "text": "스레드 옷장 시안 2편 — 주석 모션"
+   },
+   {
+    "date": "12/10 (목)",
+    "time": "",
+    "text": "스쿼트 100회 칭찬 스티커판 글감 (승인 후 게시)"
+   }
+  ],
+  "picks": [
+   {
+    "icon": "✍️",
+    "bg": "var(--lav-bg)",
+    "fg": "var(--lav-tx)",
+    "title": "티스토리 · 대만 여행기 2편",
+    "sub": "인기글 2위 · 누적 조회 11,275 · 구독자 38명",
+    "url": "https://ajourneytowell-dying.tistory.com/entry/%EC%9D%B4%ED%8B%80-%EB%8F%99%EC%95%88-%EC%9A%B0%EB%A6%AC%EA%B0%80-%EC%9D%B4%EA%B8%B4-%EB%91%90-%EA%B0%80%EC%A7%80-%E2%80%94-%EC%95%84%EC%B9%A8%EC%A1%B0%EC%8B%9D%EA%B3%BC-%EC%A7%80%ED%95%98%EC%9D%98-%EC%B6%9C%EA%B5%AC-%EB%B2%88%ED%98%B8"
+   },
+   {
+    "icon": "🧵",
+    "bg": "var(--rose-bg)",
+    "fg": "var(--rose-tx)",
+    "title": "스레드 1편 · 피클 카페 대시보드",
+    "sub": "조회 512회 · 프로필 방문 17회",
+    "url": "https://www.threads.com/@wrongblacktv/post/DgfFchtkrxr"
+   },
+   {
+    "icon": "🧵",
+    "bg": "var(--rose-bg)",
+    "fg": "var(--rose-tx)",
+    "title": "스레드 · 연말 모임 단상 (12-05)",
+    "sub": "짧은 일상 단상 + 질문 · 댓글 소통",
+    "url": "https://www.threads.com/@wrongblacktv/post/DgjjrpOo1o1"
+   }
+  ]
+ }
 }

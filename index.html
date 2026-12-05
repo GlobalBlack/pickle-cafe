@@ -320,6 +320,99 @@
       100% { transform: scale(1); }
     }
     .sq-legend { margin-top: 12px; font-size: 10.5px; }
+
+    /* ── SNS 일정·성과 현황판 ───────────────── */
+    .sns-wrap { margin-top: 12px; }
+    .sns-toggle {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid #E4DCF0; background: linear-gradient(180deg, #FBF8FE 0%, #F4EFFB 100%);
+      color: var(--lav-tx); font-family: inherit; font-size: 13px; font-weight: 800;
+      padding: 11px 14px; border-radius: 14px; cursor: pointer; letter-spacing: -0.01em;
+      transition: box-shadow 0.2s ease, transform 0.08s ease;
+    }
+    .sns-toggle:active { transform: scale(0.99); }
+    .sns-toggle .sns-chev { font-size: 10px; transition: transform 0.3s ease; }
+    .sns-toggle[aria-expanded="true"] .sns-chev { transform: rotate(180deg); }
+    .sns-panel { display: none; }
+    .sns-panel.open { display: block; }
+    .sns-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 9px; }
+    .sns-top-title { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; }
+    .sns-mute {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px; font-size: 12px;
+      padding: 4px 10px; cursor: pointer; font-family: inherit; line-height: 1.3; color: var(--muted);
+    }
+    .sns-mute:active { background: #F6F0E7; }
+    .sns-roles { display: grid; gap: 6px; margin-bottom: 12px; }
+    .sns-role { display: flex; align-items: center; gap: 7px; background: #FBF8FE; border-radius: 12px; padding: 7px 10px; }
+    .sns-role-ico { font-size: 14px; flex: 0 0 auto; }
+    .sns-role-name { font-size: 12px; font-weight: 800; flex: 0 0 auto; }
+    .sns-role-tag {
+      font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #fff;
+      color: var(--lav-tx); border: 1px solid #E4DCF0; white-space: nowrap; flex: 0 0 auto;
+    }
+    .sns-role-desc { font-size: 11px; color: var(--muted); margin-left: auto; text-align: right; line-height: 1.4; }
+    .sns-chart-box { background: #FDFBF8; border: 1px solid #F2EADD; border-radius: 14px; padding: 6px 4px 2px; }
+    .sns-chart { width: 100%; height: auto; display: block; }
+    .sns-grid-line { stroke: #EDE5D9; stroke-width: 1; stroke-dasharray: 2 4; }
+    .sns-axis { font-size: 8px; fill: #B3A899; font-weight: 700; }
+    .sns-line { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .sns-line.threads { stroke: #E0524F; }
+    .sns-line.tistory { stroke: #7A5AA8; }
+    .sns-dot { stroke: #fff; stroke-width: 1.5; opacity: 0; transition: opacity 0.45s ease; }
+    .sns-dot.show { opacity: 1; }
+    .sns-marker { cursor: pointer; }
+    .sns-marker .hit { fill: transparent; }
+    .sns-marker .core { stroke: #fff; stroke-width: 1.6; opacity: 0; transition: opacity 0.35s ease; }
+    .sns-marker.show .core { opacity: 1; }
+    .sns-marker .pulse { fill: none; stroke-width: 1.2; opacity: 0; }
+    .sns-marker.show .pulse { animation: snsPulse 2.6s ease-out infinite; opacity: 1; }
+    @keyframes snsPulse {
+      0% { r: 4.5; stroke-opacity: 0.55; }
+      70% { r: 11; stroke-opacity: 0; }
+      100% { r: 11; stroke-opacity: 0; }
+    }
+    .sns-legend { display: flex; gap: 12px; justify-content: center; font-size: 10px; color: var(--muted); margin: 3px 0 0; }
+    .sns-legend i { display: inline-block; width: 13px; height: 2.4px; border-radius: 2px; margin-right: 4px; vertical-align: 3px; }
+    .sns-detail {
+      margin-top: 8px; border-radius: 12px; background: #fff; border: 1px dashed #E8DFD3;
+      padding: 8px 10px; font-size: 11px; color: var(--muted); line-height: 1.5; min-height: 42px;
+    }
+    .sns-detail b { display: block; font-size: 12px; color: var(--text); font-weight: 800; margin-bottom: 1px; }
+    .sns-detail a { color: var(--lav-tx); font-weight: 800; text-decoration: none; }
+    .sns-sec { margin-top: 14px; }
+    .sns-sec-title { display: flex; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .sns-sec-title .hint { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .sns-day { background: #FBF8FE; border-radius: 14px; padding: 9px 11px; margin-bottom: 7px; }
+    .sns-day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+    .sns-day-date { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+    .sns-day-date small { font-size: 10px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+    .sns-items { list-style: none; margin: 0; padding: 0; }
+    .sns-items li { display: flex; align-items: flex-start; gap: 6px; font-size: 11.5px; padding: 3px 0; line-height: 1.45; }
+    .sns-time { flex: 0 0 38px; font-size: 10px; font-weight: 800; color: var(--muted); padding-top: 2px; font-feature-settings: "tnum"; }
+    .sns-items li.done .sns-time { color: var(--sage-tx); }
+    .sns-items li.done .sns-txt { color: var(--muted); }
+    .sns-items li.plan .sns-time { color: var(--lav-tx); }
+    .sns-later { list-style: none; margin: 0; padding: 0; }
+    .sns-later li { display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; padding: 5px 0; border-bottom: 1px dashed #EFE7DC; line-height: 1.45; }
+    .sns-later li:last-child { border-bottom: none; }
+    .sns-date-tag {
+      flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--lav-tx); background: var(--lav-bg);
+      padding: 2px 7px; border-radius: 7px; white-space: nowrap;
+    }
+    .sns-picks { list-style: none; margin: 0; padding: 0; }
+    .sns-picks li { border-bottom: 1px dashed #EFE7DC; }
+    .sns-picks li:last-child { border-bottom: none; }
+    .sns-pick { display: flex; align-items: center; gap: 9px; padding: 8px 0; text-decoration: none; color: inherit; }
+    .sns-pick:active { opacity: 0.7; }
+    .sns-pick-ico {
+      width: 26px; height: 26px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex: 0 0 auto;
+    }
+    .sns-pick-main { flex: 1; min-width: 0; }
+    .sns-pick-title { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; }
+    .sns-pick-sub { display: block; font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .sns-pick-go { flex: 0 0 auto; font-size: 14px; color: #C9BEAE; }
+    .sns-foot { margin-top: 10px; text-align: center; font-size: 10px; color: #B3A899; line-height: 1.6; }
   </style>
 </head>
 <body>
@@ -571,11 +664,43 @@
       <div class="card-head">
         <div class="card-title-wrap">
           <div class="pill-icon" style="background:var(--lav-bg);color:var(--lav-tx);">📝</div>
-          <div class="card-title">블로그 현황</div>
+          <div class="card-title">블로그 · SNS</div>
         </div>
         <span class="badge" style="background:var(--lav-bg);color:var(--lav-tx);" id="blog-badge">About Pickle</span>
       </div>
       <div id="blog"></div>
+
+      <div class="sns-wrap" id="sns-board">
+        <button class="sns-toggle" id="sns-toggle" type="button" aria-expanded="false" aria-controls="sns-panel">
+          <span>📊 SNS 일정 · 성과 펼치기</span>
+          <span class="sns-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="sns-panel" id="sns-panel" hidden>
+          <div class="sns-top">
+            <div class="sns-top-title">3사 역할 · 최근 흐름</div>
+            <button class="sns-mute" id="sns-mute" type="button" aria-label="효과음 끄기">🔊 소리</button>
+          </div>
+          <div class="sns-roles" id="sns-roles"></div>
+          <div class="sns-chart-box">
+            <div id="sns-chart"></div>
+            <div class="sns-legend">
+              <span><i style="background:#E0524F"></i>스레드 30일 조회</span>
+              <span><i style="background:#7A5AA8"></i>티스토리 하루 조회</span>
+            </div>
+          </div>
+          <div class="sns-detail" id="sns-detail">점을 누르면 그날 올린 글이 보여요.</div>
+          <div class="sns-sec" id="sns-days"></div>
+          <div class="sns-sec">
+            <div class="sns-sec-title">이후 예정 <span class="hint">승인·일정에 따라 바뀔 수 있어요</span></div>
+            <ul class="sns-later" id="sns-later"></ul>
+          </div>
+          <div class="sns-sec">
+            <div class="sns-sec-title">반응 좋은 글 <span class="hint">눌러서 바로 보기</span></div>
+            <ul class="sns-picks" id="sns-picks"></ul>
+          </div>
+          <div class="sns-foot" id="sns-foot"></div>
+        </div>
+      </div>
     </section>
 
     <section class="card" data-cat="event">
@@ -1253,6 +1378,284 @@
     }
 
     /* ── 초기화 ─────────────────────────────── */
+    /* ── SNS 일정·성과 현황판 ───────────────── */
+    var SNS_MUTE_KEY = "pickleCafeSnsMute";
+    var snsAudio = { ctx: null };
+    var snsState = { open: false, built: false };
+
+    function snsMuted() {
+      try { return localStorage.getItem(SNS_MUTE_KEY) === "1"; } catch (e) { return false; }
+    }
+
+    function snsPaintMute() {
+      var btn = document.getElementById("sns-mute");
+      if (!btn) return;
+      var m = snsMuted();
+      btn.textContent = m ? "🔇 무음" : "🔊 소리";
+      btn.setAttribute("aria-label", m ? "효과음 켜기" : "효과음 끄기");
+      btn.setAttribute("aria-pressed", m ? "true" : "false");
+    }
+
+    /* 짧은 '띠링~' — 외부 음원 없이 Web Audio로 바로 만든다. */
+    function snsChime() {
+      if (snsMuted()) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        if (!snsAudio.ctx) snsAudio.ctx = new AC();
+        var ctx = snsAudio.ctx;
+        if (ctx.state === "suspended" && ctx.resume) ctx.resume();
+        var t0 = ctx.currentTime + 0.02;
+        [[1318.5, 0, 0.36], [1975.5, 0.08, 0.42], [2637.0, 0.16, 0.3]].forEach(function (n) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n[0], t0 + n[1]);
+          gain.gain.setValueAtTime(0.0001, t0 + n[1]);
+          gain.gain.exponentialRampToValueAtTime(0.15, t0 + n[1] + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t0 + n[1]);
+          osc.stop(t0 + n[1] + n[2] + 0.03);
+        });
+      } catch (e) { /* 소리가 막혀도 화면은 그대로 */ }
+    }
+
+    function snsSvg(tag, attrs, parent) {
+      var n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      if (parent) parent.appendChild(n);
+      return n;
+    }
+
+    function snsDetail(node) {
+      var box = document.getElementById("sns-detail");
+      if (!box || !node) return;
+      clear(box);
+      box.appendChild(el("b", null, node.label + (node.platform ? " · " + node.platform : "")));
+      box.appendChild(document.createTextNode(node.title || ""));
+      if (node.meta) box.appendChild(el("div", null, node.meta));
+      if (node.url) {
+        var a = el("a", null, "글 열기 →");
+        a.href = node.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        box.appendChild(el("div")).appendChild(a);
+      }
+    }
+
+    function drawSnsChart(trend) {
+      var host = document.getElementById("sns-chart");
+      clear(host);
+      if (!trend || !trend.labels || !trend.labels.length) {
+        host.appendChild(el("div", "load-note", "추이 자료가 없습니다."));
+        return;
+      }
+      var W = 300, H = 120, padL = 27, padR = 10, padT = 12, padB = 16;
+      var svg = snsSvg("svg", {
+        viewBox: "0 0 " + W + " " + H,
+        class: "sns-chart",
+        role: "img",
+        "aria-label": "최근 일자별 스레드 30일 조회와 티스토리 하루 조회 추이"
+      });
+      var labels = trend.labels;
+      var n = labels.length;
+      var all = [].concat(trend.threads || [], trend.tistory || []).filter(function (v) { return typeof v === "number"; });
+      var top = Math.max.apply(null, all.concat([1000]));
+      var step = top > 2000 ? 1000 : top > 800 ? 500 : 200;
+      var maxV = Math.ceil(top / step) * step;
+
+      function X(i) { return n === 1 ? (padL + W - padR) / 2 : padL + (W - padL - padR) * i / (n - 1); }
+      function Y(v) { return padT + (H - padT - padB) * (1 - v / maxV); }
+
+      for (var g = 0; g <= maxV; g += step) {
+        snsSvg("line", { x1: padL, y1: Y(g), x2: W - padR, y2: Y(g), class: "sns-grid-line" }, svg);
+        var gt = snsSvg("text", { x: padL - 4, y: Y(g) + 2.6, "text-anchor": "end", class: "sns-axis" }, svg);
+        gt.textContent = String(g).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+      labels.forEach(function (lab, i) {
+        var t = snsSvg("text", { x: X(i).toFixed(1), y: H - 4, "text-anchor": "middle", class: "sns-axis" }, svg);
+        t.textContent = lab;
+      });
+
+      var series = [
+        { key: "threads", cls: "threads", color: "#E0524F", vals: trend.threads || [] },
+        { key: "tistory", cls: "tistory", color: "#7A5AA8", vals: trend.tistory || [] }
+      ];
+      var markers = trend.markers || [];
+
+      series.forEach(function (s) {
+        var d = "", pen = false, pts = [];
+        s.vals.forEach(function (v, i) {
+          if (typeof v !== "number") { pen = false; return; }
+          d += (pen ? " L" : " M") + X(i).toFixed(1) + " " + Y(v).toFixed(1);
+          pen = true;
+          pts.push([i, v]);
+        });
+        if (!d) return;
+        snsSvg("path", { d: d.replace(/^\s+/, ""), class: "sns-line " + s.cls }, svg);
+        pts.forEach(function (p) {
+          var c = snsSvg("circle", { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: 2.5, fill: s.color, class: "sns-dot" }, svg);
+          c.dataset.delay = String(430 + p[0] * 90);
+        });
+
+        markers.filter(function (m) { return m.series === s.key; }).forEach(function (m) {
+          var idx = labels.indexOf(m.label);
+          if (idx < 0 || typeof s.vals[idx] !== "number") return;
+          var cx = X(idx).toFixed(1), cy = Y(s.vals[idx]).toFixed(1);
+          var grp = snsSvg("g", { class: "sns-marker", tabindex: "0", role: "button" }, svg);
+          grp.dataset.delay = String(690 + idx * 90);
+          grp.setAttribute("aria-label", m.label + " " + (m.title || "") + " — 누르면 글 정보");
+          snsSvg("circle", { cx: cx, cy: cy, r: 12, class: "hit" }, grp);
+          snsSvg("circle", { cx: cx, cy: cy, r: 6, class: "pulse", stroke: s.color }, grp);
+          snsSvg("circle", { cx: cx, cy: cy, r: 4.2, class: "core", fill: s.color }, grp);
+          var tip = snsSvg("title", {}, grp);
+          tip.textContent = m.label + " · " + (m.title || "");
+          grp.addEventListener("mouseenter", function () { snsDetail(m); });
+          grp.addEventListener("focus", function () { snsDetail(m); });
+          grp.addEventListener("click", function () { snsDetail(m); });
+          grp.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); snsDetail(m); }
+          });
+        });
+      });
+      host.appendChild(svg);
+    }
+
+    function animateSnsChart() {
+      var host = document.getElementById("sns-chart");
+      if (!host) return;
+      Array.prototype.forEach.call(host.querySelectorAll(".sns-dot, .sns-marker"), function (n) { n.classList.remove("show"); });
+      Array.prototype.forEach.call(host.querySelectorAll(".sns-line"), function (p, i) {
+        var len = 0;
+        try { len = p.getTotalLength(); } catch (e) { len = 0; }
+        if (!len) return;
+        p.style.transition = "none";
+        p.style.strokeDasharray = len + " " + len;
+        p.style.strokeDashoffset = String(len);
+        void p.getBoundingClientRect();
+        p.style.transition = "stroke-dashoffset 1.05s cubic-bezier(0.25, 0.9, 0.3, 1) " + (i * 0.18) + "s";
+        p.style.strokeDashoffset = "0";
+      });
+      Array.prototype.forEach.call(host.querySelectorAll(".sns-dot, .sns-marker"), function (n) {
+        setTimeout(function () { n.classList.add("show"); }, Number(n.dataset.delay || 0));
+      });
+    }
+
+    function snsToggle(force) {
+      var btn = document.getElementById("sns-toggle");
+      var panel = document.getElementById("sns-panel");
+      if (!btn || !panel) return;
+      var open = typeof force === "boolean" ? force : !snsState.open;
+      snsState.open = open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      panel.hidden = !open;
+      panel.classList.toggle("open", open);
+      var lbl = btn.querySelector("span");
+      if (lbl) lbl.textContent = open ? "📊 SNS 일정 · 성과 접기" : "📊 SNS 일정 · 성과 펼치기";
+      if (open) {
+        animateSnsChart();
+        snsChime();
+      }
+    }
+
+    function renderSnsBoard() {
+      var board = document.getElementById("sns-board");
+      var sns = state.data && state.data.sns_board;
+      if (!board) return;
+      if (!sns) { board.style.display = "none"; return; }
+      board.style.display = "";
+
+      /* 3사 역할 */
+      var roles = document.getElementById("sns-roles");
+      clear(roles);
+      (sns.roles || []).forEach(function (r) {
+        var row = el("div", "sns-role");
+        row.appendChild(el("span", "sns-role-ico", r.icon || ""));
+        row.appendChild(el("span", "sns-role-name", r.name || ""));
+        if (r.tag) row.appendChild(el("span", "sns-role-tag", r.tag));
+        row.appendChild(el("span", "sns-role-desc", r.desc || ""));
+        roles.appendChild(row);
+      });
+
+      drawSnsChart(sns.trend);
+      var dbox = document.getElementById("sns-detail");
+      if (dbox) {
+        clear(dbox);
+        dbox.textContent = (sns.trend && sns.trend.note) || "점을 누르면 그날 올린 글이 보여요.";
+      }
+
+      /* 오늘·내일 */
+      var days = document.getElementById("sns-days");
+      clear(days);
+      [sns.today, sns.tomorrow].filter(Boolean).forEach(function (day) {
+        var box = el("div", "sns-day");
+        var head = el("div", "sns-day-head");
+        var dt = el("div", "sns-day-date", day.label || "");
+        if (day.date) dt.appendChild(el("small", null, day.date + (day.weekday ? " (" + day.weekday + ")" : "")));
+        head.appendChild(dt);
+        if (day.badge) head.appendChild(el("span", "sns-date-tag", day.badge));
+        box.appendChild(head);
+        var ul = el("ul", "sns-items");
+        (day.items || []).forEach(function (it) {
+          var li = el("li", it.state === "done" ? "done" : "plan");
+          li.appendChild(el("span", "sns-time", (it.state === "done" ? "✓ " : "") + (it.time || "")));
+          li.appendChild(el("span", "sns-txt", it.text || ""));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        days.appendChild(box);
+      });
+
+      /* 이후 예정 */
+      var later = document.getElementById("sns-later");
+      clear(later);
+      (sns.later || []).forEach(function (it) {
+        var li = el("li");
+        li.appendChild(el("span", "sns-date-tag", it.date + (it.time ? " " + it.time : "")));
+        li.appendChild(el("span", null, it.text || ""));
+        later.appendChild(li);
+      });
+
+      /* 반응 좋은 글 */
+      var picks = document.getElementById("sns-picks");
+      clear(picks);
+      (sns.picks || []).forEach(function (p) {
+        var li = el("li");
+        var a = el("a", "sns-pick");
+        a.href = p.url || "#";
+        a.target = "_blank";
+        a.rel = "noopener";
+        var ico = el("span", "sns-pick-ico", p.icon || "📄");
+        ico.style.background = p.bg || "var(--lav-bg)";
+        ico.style.color = p.fg || "var(--lav-tx)";
+        var main = el("div", "sns-pick-main");
+        main.appendChild(el("div", "sns-pick-title", p.title || ""));
+        if (p.sub) main.appendChild(el("span", "sns-pick-sub", p.sub));
+        a.appendChild(ico);
+        a.appendChild(main);
+        a.appendChild(el("span", "sns-pick-go", "›"));
+        li.appendChild(a);
+        picks.appendChild(li);
+      });
+
+      var foot = document.getElementById("sns-foot");
+      if (foot) foot.textContent = "3사 지표 기준 " + (sns.updated || "-") + " · 스레드 30일 조회는 프로필 통계, 티스토리는 그날 조회수예요.";
+
+      snsPaintMute();
+      if (!snsState.built) {
+        snsState.built = true;
+        document.getElementById("sns-toggle").addEventListener("click", function () { snsToggle(); });
+        document.getElementById("sns-mute").addEventListener("click", function () {
+          var next = !snsMuted();
+          try { localStorage.setItem(SNS_MUTE_KEY, next ? "1" : "0"); } catch (e) {}
+          snsPaintMute();
+          if (!next) snsChime();
+        });
+      }
+    }
+
     function boot() {
       var d = state.data;
       state.diaryMap = {};
@@ -1265,6 +1668,7 @@
       renderRoutine();
       renderTodos();
       renderBlog();
+      renderSnsBoard();
       renderEvents();
       renderNotes();
 
